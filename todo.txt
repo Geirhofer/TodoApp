@@ -4,3 +4,4 @@
 4. Müll rausbringen [niedrig]
 5. Präsentation vorbereiten [hoch]
 6. Änderung über die GitHub-Weboberfläche [mittel]
+7. Szenario 9 lokal abschließen [niedrig]
