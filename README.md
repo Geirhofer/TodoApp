@@ -44,3 +44,14 @@ Git ersetzt die Dateien im Working Directory durch den Stand des Ziel-Branches. 
 
 **Welche Vorteile bietet die Entwicklung neuer Funktionen in eigenen Branches?**
 Der Hauptbranch bleibt stabil und lauffähig. Unfertige Funktionen stören niemanden. Änderungen lassen sich isoliert prüfen und bei Bedarf einfach verwerfen. Außerdem ist die Historie je Funktion übersichtlich.
+
+## Szenario 5: Das neue Feature integrieren (Merge)
+
+**Was passiert bei einem Merge?**
+Beim Merge führt Git die Änderungen eines Branches in einen anderen zusammen. Haben sich beide Branches seit der Abzweigung verändert, erstellt Git einen Merge-Commit mit zwei Vorgängern und kombiniert die Änderungen automatisch. Bei widersprüchlichen Änderungen entsteht ein Merge-Konflikt, der manuell gelöst werden muss.
+
+**Was versteht man unter einem Fast-Forward-Merge?**
+Hat der Ziel-Branch (hier main) seit der Abzweigung keine neuen Commits bekommen, muss Git nichts zusammenführen. Es setzt den Zeiger von main einfach auf den letzten Commit des Feature-Branches vor. Es entsteht kein Merge-Commit, und die Historie bleibt linear.
+
+**Warum kann ein Branch nach einem erfolgreichen Merge gelöscht werden?**
+Ein Branch ist nur ein beweglicher Zeiger auf einen Commit. Nach dem Merge sind alle Commits des Features über main erreichbar und bleiben in der Historie erhalten. Beim Löschen wird nur der Zeiger entfernt, nicht die Commits. git branch -d löscht außerdem nur Branches, die vollständig gemergt sind.
