@@ -99,3 +99,14 @@ git fetch lädt neue Commits aus dem Remote-Repository herunter und aktualisiert
 
 **Was passiert bei git push?**
 git push überträgt die lokalen Commits eines Branches auf das Remote-Repository und verschiebt dort den Branch auf den neuen Stand. Wurde auf dem Server inzwischen etwas geändert, das lokal fehlt, lehnt Git den Push ab, und man muss zuerst die Änderungen mit git pull holen. Beim ersten Push verknüpft die Option -u den lokalen Branch mit dem Remote-Branch, danach genügt git push.
+
+## Szenario 10: Zusammenarbeit im Team (Pull Requests)
+
+**Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?**
+Jeder Entwickler klont das gemeinsame Remote-Repository und arbeitet lokal auf einem eigenen Branch an seiner Funktion. Die Commits werden mit git push auf das Remote-Repository übertragen und dort in den Hauptbranch integriert. Mit git fetch und git pull holt jeder regelmäßig den aktuellen Stand der anderen. Ändern zwei Personen dieselbe Stelle, muss ein Merge-Konflikt manuell gelöst werden. Durch getrennte Branches und kleine, klar beschriftete Commits wird das selten.
+
+**Welche Aufgabe haben Pull Requests bzw. Merge Requests?**
+Ein Pull Request ist ein Vorschlag, die Änderungen eines Branches in einen anderen Branch, meist main, zu übernehmen. Auf der Plattform lassen sich die geänderten Zeilen ansehen, kommentieren und freigeben (Code-Review), oft laufen dort auch automatische Tests. Erst nach der Prüfung wird gemergt. Pull Requests sichern so die Qualität und dokumentieren, wer was warum geändert hat.
+
+**Warum sollte der Hauptbranch möglichst stabil bleiben?**
+Der Hauptbranch ist die gemeinsame Basis, von der alle neue Branches abzweigen, und meist auch der Stand, der ausgeliefert wird. Ist dort fehlerhafter Code, erben ihn alle Entwickler mit ihren neuen Branches, und die Arbeit des ganzen Teams wird behindert. Deshalb gelangen nur geprüfte, funktionierende Änderungen über Pull Requests in main.
