@@ -1,4 +1,4 @@
-# TodoApp (Git-Projekt)
+# TodoApp: Meine Aufgabenliste (Git-Projekt)
 
 Eine kleine Aufgabenliste zum Üben von Git.
 
