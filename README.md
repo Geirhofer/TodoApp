@@ -25,3 +25,11 @@ git diff vergleicht das Working Directory mit der Staging Area (noch nicht vorge
 
 **Warum sind aussagekräftige Commit-Nachrichten wichtig?**
 Sie machen die Versionsgeschichte lesbar. Man erkennt, was und warum geändert wurde, findet Fehler schneller und kann Änderungen später gezielt zurücknehmen. Auch andere Entwickler im Team verstehen so den Projektverlauf.
+
+## Szenario 3: Einen Fehler rückgängig machen
+
+**Was ist der Unterschied zwischen git restore und git restore --staged?**
+git restore <Datei> verwirft die Änderungen im Working Directory und stellt die Datei auf den Stand der Staging Area bzw. des letzten Commits zurück. Der Inhalt der Datei wird dabei überschrieben. git restore --staged <Datei> nimmt eine Datei wieder aus der Staging Area heraus. Der Inhalt der Datei im Working Directory bleibt dabei unverändert, es geht also nichts verloren.
+
+**Welche Änderungen gehen beim Wiederherstellen einer Datei verloren?**
+Beim Wiederherstellen mit git restore gehen alle noch nicht committeten Änderungen an dieser Datei verloren. Sie sind nirgends gespeichert und lassen sich nicht zurückholen. Bereits committete Änderungen bleiben in der Versionsgeschichte erhalten.
