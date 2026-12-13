@@ -1,5 +1,5 @@
 1. Einkaufen gehen [mittel]
 2. Übung 4 starten [hoch]
 3. Sport machen [niedrig]
-4. Müll rausbringen
-5. Präsentation vorbereiten
+4. Müll rausbringen [niedrig]
+5. Präsentation vorbereiten [hoch]
